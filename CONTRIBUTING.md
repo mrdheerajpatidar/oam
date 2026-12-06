@@ -125,3 +125,16 @@ plugin-development guide yet — read the
 plugin alongside `packages/plugin-sdk`'s capability-gated `PluginContext`
 API; it's the closest thing to one today. Vertical-specific logic belongs
 in a plugin, not in core.
+
+
+# Start everything (Postgres, Redis, api, web, portal, website)
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1
+
+# Start only the website (or any subset)
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Only website
+
+# Check status
+powershell -ExecutionPolicy Bypass -File scripts\status.ps1
+
+# Stop everything (all 4 apps + Postgres/Redis containers)
+powershell -ExecutionPolicy Bypass -File scripts\stop.ps1
